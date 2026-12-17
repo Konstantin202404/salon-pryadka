@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Салон «Прядка» — запись</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <span class="brand">ПРЯДКА</span>
+    <span class="tagline">Салон красоты · запись и напоминания</span>
+    <nav class="nav">
+      <a href="/">Запись</a>
+      <a href="/admin">Админка</a>
+    </nav>
+  </header>
+
+  <main class="card">
+    <h1>Запись в салон «Прядка»</h1>
+    <p class="intro">Выберите услугу, мастера и время. Напомним о визите по SMS или в ВК. Данные вымышленные.</p>
+
+    <form id="book-form" novalidate>
+      <fieldset>
+        <legend>Услуга</legend>
+        <div id="service-list" class="option-list"></div>
+        <p id="service-error" class="error" role="alert"></p>
+      </fieldset>
+
+      <p id="current-price" class="current-price" aria-live="polite">Услуга не выбрана</p>
+
+      <div class="field">
+        <label for="master">Мастер</label>
+        <select id="master"></select>
+      </div>
+
+      <div class="field">
+        <label for="slot">Время приёма</label>
+        <select id="slot" required aria-describedby="slot-error"></select>
+        <p id="slot-error" class="error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" autocomplete="name" required placeholder="Например, Анна" aria-describedby="name-hint name-error">
+        <p id="name-hint" class="hint">От 2 до 60 символов, вымышленное имя.</p>
+        <p id="name-error" class="error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="contact" id="contact-label">Контакт для напоминания</label>
+        <input id="contact" name="contact" type="text" required placeholder="Телефон или ссылка на ВК" aria-describedby="contact-hint contact-error">
+        <p id="contact-hint" class="hint">Телефон (для SMS) или имя/ссылка ВК (для сообщения ВК). Только вымышленные данные.</p>
+        <p id="contact-error" class="error" role="alert"></p>
+      </div>
+
+      <fieldset>
+        <legend>Куда напомнить</legend>
+        <div class="channels">
+          <label><input type="radio" name="channel" value="sms" checked> SMS</label>
+          <label><input type="radio" name="channel" value="vk"> ВКонтакте</label>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="submit" class="primary">Записаться</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="site-footer">Учебный салон «Прядка» · только вымышленные данные · напоминания по умолчанию в учебный outbox</footer>
+</body>
+</html>

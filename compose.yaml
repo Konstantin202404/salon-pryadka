@@ -1,0 +1,18 @@
+services:
+  salon:
+    build: .
+    image: salon-pryadka:latest
+    container_name: salon-pryadka
+    ports:
+      - "8797:8797"
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-salon-admin}
+      - SMS_PROVIDER_URL=${SMS_PROVIDER_URL:-}
+      - SMS_API_KEY=${SMS_API_KEY:-}
+      - VK_ACCESS_TOKEN=${VK_ACCESS_TOKEN:-}
+    volumes:
+      - salon_runtime:/app/runtime
+    restart: unless-stopped
+
+volumes:
+  salon_runtime:

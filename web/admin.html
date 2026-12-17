@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка · Салон «Прядка»</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <span class="brand">ПРЯДКА</span>
+    <span class="tagline">Панель салона</span>
+    <nav class="nav">
+      <a href="/">Запись</a>
+      <a href="/admin">Админка</a>
+    </nav>
+  </header>
+
+  <main class="card">
+    <section id="login-view">
+      <h1>Вход мастера</h1>
+      <p class="intro">Учебная админка. Пароль по умолчанию — <code>salon-admin</code> (переменная ADMIN_PASSWORD).</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input id="password" type="password" autocomplete="current-password" autofocus required aria-describedby="login-error">
+          <p id="login-error" class="error" role="alert"></p>
+        </div>
+        <button type="submit" class="primary">Войти</button>
+      </form>
+    </section>
+
+    <section id="panel-view" hidden>
+      <div class="toolbar panel-head">
+        <h1 class="panel-title">Панель салона</h1>
+        <button type="button" id="logout" class="ghost">Выйти</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" id="tab-bookings" role="tab" aria-selected="true">Записи</button>
+        <button type="button" id="tab-reminders" role="tab" aria-selected="false">Напоминания</button>
+      </div>
+
+      <section id="bookings-view">
+        <p id="bookings-info" class="current-price"></p>
+        <div class="card-inner">
+          <table>
+            <thead><tr><th>#</th><th>Когда</th><th>Мастер</th><th>Услуга</th><th>Цена</th><th>Имя</th><th>Контакт</th><th>Канал</th><th></th></tr></thead>
+            <tbody id="bookings-rows"></tbody>
+          </table>
+          <p id="bookings-empty" class="muted" hidden>Записей пока нет.</p>
+        </div>
+      </section>
+
+      <section id="reminders-view" hidden>
+        <div class="toolbar">
+          <button type="button" id="dispatch" class="primary">Отправить напоминания</button>
+          <span class="muted">По умолчанию — учебный outbox (файлы в runtime/outbox).</span>
+        </div>
+        <div class="card-inner">
+          <table>
+            <thead><tr><th>#</th><th>Запись</th><th>Канал</th><th>Кому</th><th>Статус</th><th>Транспорт</th><th>Текст</th></tr></thead>
+            <tbody id="reminders-rows"></tbody>
+          </table>
+          <p id="reminders-empty" class="muted" hidden>Напоминаний пока нет.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="msg" class="result" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="site-footer">Учебный салон «Прядка» · только вымышленные данные</footer>
+</body>
+</html>
